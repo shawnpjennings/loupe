@@ -1,0 +1,49 @@
+{
+  "name": "loupe",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Visual bug capture and BEADS issue creation tool",
+  "license": "MIT",
+  "bin": {
+    "loupe": "./bin/loupe.js"
+  },
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "bash scripts/dev.sh",
+    "build": "npm run build --workspace=server && npm run build --workspace=client",
+    "start": "node bin/loupe.js start",
+    "test": "npm run test --workspace=server && npm run test --workspace=client",
+    "test:e2e": "cd e2e && npm test",
+    "test:e2e:failed": "cd e2e && npm run test:failed",
+    "demo:gif": "cd e2e && npm run demo:gif",
+    "lint": "eslint . --ext .ts,.tsx",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.56.1",
+    "@typescript-eslint/parser": "^8.56.1",
+    "concurrently": "^9.1.0",
+    "eslint": "^9.39.3",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.7",
+    "prettier": "^3.8.1",
+    "typescript": "^5.7.0",
+    "vitest": "^5.1.2"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,css}": [
+      "prettier --write"
+    ]
+  }
+}

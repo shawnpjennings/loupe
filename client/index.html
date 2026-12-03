@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" translate="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Stop Google-Translate-style extensions from rewriting text nodes under
+         React (causes "removeChild is not a child" crashes). (lo-hzwo) -->
+    <meta name="google" content="notranslate" />
+    <title>Loupe</title>
+    <link rel="icon" type="image/svg+xml" href="/loupe-logo.svg" />
+    <script>
+      try {
+        var t = localStorage.getItem('loupe-theme');
+        var p = localStorage.getItem('loupe-palette');
+        document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+        document.documentElement.setAttribute(
+          'data-palette',
+          p === 'carbon' ? 'carbon' : 'chalkboard',
+        );
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="bg-shell-bg text-shell-fg font-sans antialiased">
+    <script>
+      // react-grid-layout / react-draggable expect Node's process.env in dev
+      if (typeof globalThis.process === 'undefined') {
+        globalThis.process = { env: { NODE_ENV: 'production' } };
+      }
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

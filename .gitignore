@@ -1,0 +1,60 @@
+node_modules/
+dist/
+.env
+.loupe.json
+*.log
+.DS_Store
+/e2e/test-results/
+/e2e/playwright-report/
+/test-results/
+
+# Export artifacts
+exports/
+
+# Dolt / Beads runtime files
+.doltcfg/
+beads_lo/
+config.yaml
+# ...but the public demo seed package ships its .beads/config.yaml (lo-7fj7)
+!docs/demo-seed/public/beads/config.yaml
+*.deb
+.beads/dolt-server.lock
+.beads/dolt-server.port
+.beads/export-state.json
+.beads/backup/
+NUL
+
+# Build artifacts
+*.tsbuildinfo
+
+# Playwright MCP runtime output
+.playwright-mcp/
+
+# Local archive of stale screenshots / source files
+archive/
+
+# Local MCP client config (machine-specific localhost pointers)
+.mcp.json
+.cursor/
+
+# Local agent / dev artifacts
+/e2e/.agent-last-run.json
+/e2e/.agent-last-run.log
+/e2e/pw-*.txt
+/e2e/pw-*.log
+/e2e/.e2e-run.lock
+mockups/
+docs/palette*.png
+docs/**/Zone.Identifier
+CLAUDE.md.backup-*
+.claude/settings.local.json
+# Windows mark-of-the-web cruft
+*:Zone.Identifier
+.beads/dolt-server.pid
+
+# Local planning runs
+.supergoal/
+
+# Machine-private terms for the demo recorder (e2e/scripts/record-demo.mjs)
+e2e/.demo-forbidden.local
+e2e/.real-workspaces.local

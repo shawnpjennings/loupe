@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Magnifying glass outer ring -->
+  <circle cx="220" cy="220" r="190" stroke="#c8a44a" stroke-width="28" fill="none"/>
+  <!-- Inner circle fill (dark) -->
+  <circle cx="220" cy="220" r="176" fill="#1a1c1b"/>
+  <!-- Handle -->
+  <line x1="365" y1="365" x2="490" y2="490" stroke="#c8a44a" stroke-width="40" stroke-linecap="round"/>
+  <!-- Bug/cat silhouette (simplified octocat-inspired shape) -->
+  <g transform="translate(220,210) scale(1.0)" fill="#c8a44a">
+    <!-- Head -->
+    <ellipse cx="0" cy="-30" rx="72" ry="68"/>
+    <!-- Ears -->
+    <polygon points="-62,-72 -80,-120 -38,-82"/>
+    <polygon points="62,-72 80,-120 38,-82"/>
+    <!-- Eyes (cut out) -->
+    <ellipse cx="-24" cy="-36" rx="14" ry="16" fill="#1a1c1b"/>
+    <ellipse cx="24" cy="-36" rx="14" ry="16" fill="#1a1c1b"/>
+    <!-- Body -->
+    <ellipse cx="0" cy="52" rx="56" ry="48"/>
+    <!-- Tentacle/tail (bug-like) -->
+    <path d="M-30,85 Q-45,115 -25,125 Q-10,130 0,115" stroke="#c8a44a" stroke-width="8" fill="#c8a44a"/>
+  </g>
+</svg>

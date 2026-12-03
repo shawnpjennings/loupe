@@ -1,0 +1,6 @@
+# Use bd merge for beads JSONL files
+.beads/issues.jsonl merge=beads
+
+# Shell scripts must use LF (CRLF breaks `set -e` / pipefail on Linux)
+*.sh text eol=lf
+e2e/scripts/* text eol=lf

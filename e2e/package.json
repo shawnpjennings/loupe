@@ -1,0 +1,20 @@
+{
+  "name": "e2e",
+  "version": "0.1.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "kill-ports": "bash scripts/kill-ports.sh",
+    "test": "bash scripts/run-tests.sh",
+    "test:failed": "bash scripts/run-tests.sh --last-failed --reporter=line",
+    "test:spec": "bash scripts/run-tests.sh --reporter=line",
+    "demo:gif": "bash scripts/make-demo-gif.sh"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.58.2"
+  }
+}

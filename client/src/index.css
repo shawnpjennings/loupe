@@ -1,0 +1,815 @@
+@import '@fontsource/sora/400.css';
+@import '@fontsource/sora/500.css';
+@import '@fontsource/sora/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Priority / status ramp (palette-specific hues) ── */
+:root,
+[data-palette='chalkboard'] {
+  --priority-critical: #bc5856;
+  --priority-high: #b8773e;
+  --priority-medium: #c8a44a;
+  --priority-low: #668c6c;
+  --status-in-progress: #668c6c;
+  --status-blocked: #bc5856;
+}
+
+[data-palette='carbon'] {
+  --priority-critical: #a85858;
+  --priority-high: #b8763e;
+  --priority-medium: #c8a44a;
+  --priority-low: #668c6c;
+  --status-in-progress: #668c6c;
+  --status-blocked: #a85858;
+}
+
+/* ── Chalkboard · dark (default) ── */
+:root,
+[data-theme='dark']:not([data-palette]),
+[data-theme='dark'][data-palette='chalkboard'] {
+  --shell-bg: #000000;
+  --shell-void: #000000;
+  --shell-border: #ffffff;
+  --shell-border-soft: #666666;
+  --shell-fg: #ffffff;
+  --shell-muted: #b0b0b0;
+  --shell-faint: #707070;
+  --shell-scrollbar-thumb: rgba(255, 255, 255, 0.1);
+  --shell-inv: #000000;
+  --shell-wash: rgba(255, 255, 255, 0.06);
+  --loupe-accent: #ffffff;
+  --loupe-mustard: #c8a44a;
+  --canvas-dock-bg: rgba(0, 0, 0, 0.55);
+  --canvas-dock-border: rgba(255, 255, 255, 0.2);
+  --canvas-dock-fg: rgba(255, 255, 255, 0.5);
+  --canvas-dock-fg-hover: #ffffff;
+  --canvas-strip-bg: rgba(0, 0, 0, 0.55);
+  --canvas-strip-border: rgba(255, 255, 255, 0.2);
+}
+
+/* ── Chalkboard · light ── */
+[data-theme='light']:not([data-palette]),
+[data-theme='light'][data-palette='chalkboard'] {
+  --shell-bg: #d3d3d3;
+  --shell-void: #ffffff;
+  --shell-border: #696969;
+  --shell-border-soft: #a9a9a9;
+  --shell-fg: #696969;
+  --shell-muted: #a9a9a9;
+  --shell-faint: #a9a9a9;
+  --shell-scrollbar-thumb: rgba(105, 105, 105, 0.28);
+  --shell-inv: #ffffff;
+  --shell-wash: rgba(255, 255, 255, 0.4);
+  --loupe-accent: #696969;
+  --loupe-mustard: #c8a44a;
+  --canvas-dock-bg: rgba(255, 255, 255, 0.92);
+  --canvas-dock-border: #a9a9a9;
+  --canvas-dock-fg: #a9a9a9;
+  --canvas-dock-fg-hover: #696969;
+  --canvas-strip-bg: rgba(255, 255, 255, 0.92);
+  --canvas-strip-border: #a9a9a9;
+}
+
+[data-theme='light'][data-palette='chalkboard'] .shell-panel.float-card,
+[data-theme='light']:not([data-palette]) .shell-panel.float-card,
+[data-theme='light'][data-palette='chalkboard'] .app-chrome-card,
+[data-theme='light']:not([data-palette]) .app-chrome-card {
+  background: #ffffff;
+}
+
+/* ── Carbon · dark — Neutral Carbon swatches ── */
+[data-theme='dark'][data-palette='carbon'] {
+  --shell-void: #090a0b;
+  --shell-bg: #121416;
+  --shell-border: #525a66;
+  --shell-border-soft: #484f59;
+  --shell-fg: #e8e2d9;
+  --shell-muted: #8a8f98;
+  --shell-faint: #565c64;
+  --shell-scrollbar-thumb: rgba(232, 226, 217, 0.1);
+  --shell-inv: #090a0b;
+  --shell-wash: rgba(232, 226, 217, 0.06);
+  --loupe-accent: #c8a44a;
+  --loupe-mustard: #c8a44a;
+  --canvas-dock-bg: rgba(9, 10, 11, 0.72);
+  --canvas-dock-border: rgba(82, 90, 102, 0.9);
+  --canvas-dock-fg: rgba(232, 226, 217, 0.45);
+  --canvas-dock-fg-hover: #e8e2d9;
+  --canvas-strip-bg: rgba(9, 10, 11, 0.72);
+  --canvas-strip-border: rgba(82, 90, 102, 0.9);
+}
+
+[data-theme='dark'][data-palette='carbon'] .shell-panel.float-card,
+[data-theme='dark'][data-palette='carbon'] .app-chrome-card {
+  background: #1c1f23;
+}
+
+/* ── Carbon · light — cream paper ── */
+[data-theme='light'][data-palette='carbon'] {
+  --shell-void: #f5f2ed;
+  --shell-bg: #e8e2d9;
+  --shell-border: #383e46;
+  --shell-border-soft: #a9a59e;
+  --shell-fg: #1c1f23;
+  --shell-muted: #565c64;
+  --shell-faint: #8a8f98;
+  --shell-scrollbar-thumb: rgba(28, 31, 35, 0.18);
+  --shell-inv: #f5f2ed;
+  --shell-wash: rgba(28, 31, 35, 0.05);
+  --loupe-accent: #c8a44a;
+  --loupe-mustard: #c8a44a;
+  --canvas-dock-bg: rgba(245, 242, 237, 0.94);
+  --canvas-dock-border: #a9a59e;
+  --canvas-dock-fg: #8a8f98;
+  --canvas-dock-fg-hover: #1c1f23;
+  --canvas-strip-bg: rgba(245, 242, 237, 0.94);
+  --canvas-strip-border: #a9a59e;
+}
+
+[data-theme='light'][data-palette='carbon'] .shell-panel.float-card,
+[data-theme='light'][data-palette='carbon'] .app-chrome-card {
+  background: #f5f2ed;
+}
+
+html,
+body,
+#root {
+  font-family: 'Sora', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.011em;
+}
+
+/* Form controls inherit Sora — avoids browser default UI fonts */
+button,
+input,
+select,
+textarea,
+optgroup,
+option {
+  font-family: inherit;
+}
+
+/* @uiw/react-md-editor — not bundled yet; lock fonts when enabled */
+.w-md-editor,
+.w-md-editor-text-pre,
+.w-md-editor-text-input,
+.w-md-editor-preview,
+.w-md-editor .wmde-markdown {
+  font-family: 'Sora', system-ui, sans-serif !important;
+}
+
+.w-md-editor code,
+.w-md-editor .wmde-markdown code,
+.w-md-editor-text-pre > code {
+  font-family: 'IBM Plex Mono', monospace !important;
+}
+
+.float-card {
+  border: 1px solid var(--shell-border);
+  border-radius: 10px;
+  background: var(--shell-bg);
+}
+
+.shell-panel.float-card {
+  border-radius: 10px;
+}
+
+/* Keep the canvas stage clear of the panel's side + bottom resize handles: they
+   sit over the panel's outer --panel-edge-hit px, so a drag ending at the stage
+   edge must not land on a handle (lo-eq6h). Only the stage is inset (the tool
+   dock keeps the full width); the margin shows the panel's void bg. The stage
+   container is a stretched flex item, so it must not also be width:100%. */
+.canvas-stage-inset .capture-stage {
+  margin: 0 var(--panel-edge-hit) var(--panel-edge-hit);
+}
+
+.reg-mark {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 1;
+}
+.reg-tl {
+  top: 18px;
+  left: 18px;
+  border-top: 1.5px solid var(--shell-border-soft);
+  border-left: 1.5px solid var(--shell-border-soft);
+}
+.reg-tr {
+  top: 18px;
+  right: 18px;
+  border-top: 1.5px solid var(--shell-border-soft);
+  border-right: 1.5px solid var(--shell-border-soft);
+}
+.reg-bl {
+  bottom: 18px;
+  left: 18px;
+  border-bottom: 1.5px solid var(--shell-border-soft);
+  border-left: 1.5px solid var(--shell-border-soft);
+}
+.reg-br {
+  bottom: 18px;
+  right: 18px;
+  border-bottom: 1.5px solid var(--shell-border-soft);
+  border-right: 1.5px solid var(--shell-border-soft);
+}
+
+.panel-shell-scroll {
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.panel-shell-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Grid fills the scroll container — responsive width on wide monitors */
+.panel-grid {
+  width: 100% !important;
+  min-height: 100%;
+}
+
+/*
+ * RGL DOM: .react-grid-item > .react-resizable > [slot div] + .react-resizable-handle(s)
+ * Do NOT set display:flex on .react-grid-item — breaks absolute positioning.
+ */
+/*
+ * Z-INDEX SCALE (lo-5rwo) — keep overlays clear of the panel band.
+ *   panels at rest .............. 1–4   (DEFAULT_PANEL_Z)
+ *   focused panel (bring-to-front) 100+ (PanelShell, bounded band)
+ *   dragging panel .............. 200   (.react-draggable-dragging, below)
+ *   hover popouts (BeadPopout) .. 400
+ *   modals / dialogs / palette .. 1000
+ *   toasts ...................... 1100  (above modals)
+ * Any new portaled or position:fixed overlay MUST use 1000+ — a value below the
+ * focused-panel band renders BEHIND whatever panel was last clicked.
+ */
+/* Panel edge resize hit strip — width of the e/w handles and height of the s
+   handle. The canvas stage is inset by the same amount (.canvas-stage-inset) so
+   the handles never sit on top of the stage (lo-eq6h). */
+:root {
+  --panel-edge-hit: 11px;
+}
+
+.panel-grid .react-grid-item {
+  transition: none;
+}
+
+.panel-grid .react-grid-item.react-draggable-dragging {
+  z-index: 200 !important;
+}
+
+/* Drop target while dragging — logo mustard */
+.panel-grid .react-grid-item.react-grid-placeholder {
+  background: var(--loupe-mustard) !important;
+  opacity: 0.22;
+  border-radius: 10px;
+  border: 1px dashed color-mix(in srgb, var(--loupe-mustard) 70%, transparent);
+}
+
+.panel-grid .react-grid-item > .react-resizable {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0;
+  overflow: hidden !important;
+}
+
+.panel-grid .react-resizable-handle {
+  position: absolute;
+  z-index: 3;
+  pointer-events: auto;
+  background: none !important;
+  background-image: none !important;
+  padding: 0 !important;
+  transform: none !important;
+  margin: 0 !important;
+  box-sizing: border-box;
+}
+
+.panel-grid .react-resizable-handle::after {
+  border: none !important;
+  background: none !important;
+  content: none !important;
+}
+
+.panel-grid .grid-panel-slot {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 0;
+}
+
+.panel-grid .grid-panel-slot > .shell-panel {
+  height: 100%;
+  min-height: 0;
+}
+
+.shell-panel > .shell-panel-body {
+  min-height: 120px;
+}
+
+.panel-grid .panel-drag-handle,
+.panel-grid .drag-handle {
+  position: relative;
+  z-index: 100;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Top — thin resize strip layered ABOVE the drag header (z > 100) so the very
+   top edge resizes and the rest of the header still drags (lo-zfti) */
+.panel-grid .react-resizable-handle-n {
+  left: 12% !important;
+  width: 76% !important;
+  height: 8px !important;
+  top: 0 !important;
+  z-index: 110;
+  cursor: ns-resize;
+}
+
+.panel-grid .react-grid-item:hover .react-resizable-handle-n::after {
+  content: '' !important;
+  display: block !important;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--loupe-mustard) !important;
+  pointer-events: none;
+}
+
+/* Bottom — wider grab span + taller hit strip; grab bar on hover (lo-71bd) */
+.panel-grid .react-resizable-handle-s {
+  left: 12% !important;
+  width: 76% !important;
+  height: var(--panel-edge-hit) !important;
+  bottom: 0 !important;
+  cursor: ns-resize;
+}
+
+.panel-grid .react-grid-item:hover .react-resizable-handle-s::after {
+  content: '' !important;
+  display: block !important;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--loupe-mustard) !important;
+  pointer-events: none;
+}
+
+/* Side edges — wider hit strips, inset below drag header (lo-71bd) */
+.panel-grid .react-resizable-handle-e,
+.panel-grid .react-resizable-handle-w {
+  top: 40px !important;
+  width: var(--panel-edge-hit) !important;
+  height: calc(100% - 48px) !important;
+  cursor: ew-resize;
+}
+
+.panel-grid .react-resizable-handle-e {
+  right: 0 !important;
+}
+
+.panel-grid .react-resizable-handle-w {
+  left: 0 !important;
+}
+
+/* Side edges get the same hover grab-bar affordance as the bottom edge (lo-71bd) */
+.panel-grid .react-grid-item:hover .react-resizable-handle-e::after,
+.panel-grid .react-grid-item:hover .react-resizable-handle-w::after {
+  content: '' !important;
+  display: block !important;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 36px;
+  border-radius: 2px;
+  background: var(--loupe-mustard) !important;
+  pointer-events: none;
+}
+
+.panel-grid .react-grid-item:hover .react-resizable-handle-e::after {
+  right: 2px;
+}
+
+.panel-grid .react-grid-item:hover .react-resizable-handle-w::after {
+  left: 2px;
+}
+
+/* Bottom corners — diagonal resize (top corners stay the drag-header zone) (lo-u8q2) */
+.panel-grid .react-resizable-handle-se,
+.panel-grid .react-resizable-handle-sw {
+  width: 18px !important;
+  height: 18px !important;
+  bottom: 0 !important;
+}
+
+.panel-grid .react-resizable-handle-se {
+  right: 0 !important;
+  cursor: nwse-resize;
+}
+
+.panel-grid .react-resizable-handle-sw {
+  left: 0 !important;
+  cursor: nesw-resize;
+}
+
+/* Corner hover affordance — a small mustard diagonal grip in the corner */
+.panel-grid .react-grid-item:hover .react-resizable-handle-se::after,
+.panel-grid .react-grid-item:hover .react-resizable-handle-sw::after {
+  content: '' !important;
+  display: block !important;
+  position: absolute;
+  bottom: 3px;
+  width: 9px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--loupe-mustard) !important;
+  pointer-events: none;
+}
+
+.panel-grid .react-grid-item:hover .react-resizable-handle-se::after {
+  right: 2px;
+  transform: rotate(-45deg);
+  transform-origin: bottom right;
+}
+
+.panel-grid .react-grid-item:hover .react-resizable-handle-sw::after {
+  left: 2px;
+  transform: rotate(45deg);
+  transform-origin: bottom left;
+}
+
+.scrollbar-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+/* Nested list sections — thin, low-contrast thumb that recedes into the panel */
+.scrollbar-subtle {
+  scrollbar-color: var(--shell-scrollbar-thumb) transparent;
+  scrollbar-width: thin;
+}
+.scrollbar-subtle::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.scrollbar-subtle::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-subtle::-webkit-scrollbar-thumb {
+  background: var(--shell-scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+.stroke-slider {
+  width: 4rem !important;
+  height: 1.25rem;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.stroke-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  background: var(--shell-border-soft);
+  border-radius: 2px;
+}
+
+.stroke-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--shell-fg);
+  border: 2px solid var(--shell-border-soft);
+  cursor: pointer;
+  margin-top: -5px;
+}
+
+.stroke-slider::-moz-range-track {
+  height: 4px;
+  background: var(--shell-border-soft);
+  border-radius: 2px;
+}
+
+.stroke-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--shell-fg);
+  cursor: pointer;
+  border: 2px solid var(--shell-border-soft);
+}
+
+/* Annotation toolbar — inline strip above canvas stage */
+.canvas-tool-dock {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--canvas-dock-border);
+  background: var(--canvas-dock-bg);
+  backdrop-filter: blur(6px);
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+* {
+  scrollbar-color: var(--shell-border-soft) transparent;
+  scrollbar-width: thin;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--shell-border-soft);
+  border-radius: 9999px;
+}
+
+textarea {
+  resize: none;
+}
+
+/* ── SegDropdown (lo-aowh) — segmented sort/filter widget ─────────────────────
+   Themed entirely with shell tokens so it adapts to every palette. The menu is
+   an absolutely-positioned overlay (floats over content, costs no layout width)
+   anchored to the value segment. */
+.seg-dd {
+  display: inline-flex;
+  height: 24px;
+  box-sizing: border-box;
+  font-family: 'IBM Plex Mono', monospace;
+  user-select: none;
+  position: relative;
+}
+.seg-dd__label {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  box-sizing: border-box;
+  padding: 0 8px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  pointer-events: none;
+  background: var(--loupe-accent);
+  color: var(--shell-inv);
+  border: 1px solid var(--loupe-accent);
+  border-start-start-radius: 0.25rem;
+  border-end-start-radius: 0.25rem;
+}
+.seg-dd__value {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  box-sizing: border-box;
+  padding: 0 22px 0 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  background-color: var(--shell-bg);
+  color: var(--shell-fg);
+  border: 1px solid var(--shell-border);
+  border-left: 0;
+  background-repeat: no-repeat;
+  background-position: right 7px center;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='5'><path d='M0 0l4 5 4-5z' fill='%23888'/></svg>");
+  position: relative;
+}
+/* Filter box (no asc/desc arrow) — the value segment is the right end, so it
+   carries the right corners. The sort box's right end is the arrow (below). */
+.seg-dd__value:last-child {
+  border-start-end-radius: 0.25rem;
+  border-end-end-radius: 0.25rem;
+}
+.seg-dd__value:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.seg-dd__value:hover:not(:disabled),
+.seg-dd[data-open='true'] .seg-dd__value {
+  border-color: var(--loupe-accent);
+}
+.seg-dd__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  width: 24px;
+  box-sizing: border-box;
+  cursor: pointer;
+  font-size: 12px;
+  background: var(--shell-bg);
+  color: var(--shell-fg);
+  border: 1px solid var(--shell-border);
+  border-left: 0;
+  border-start-end-radius: 0.25rem;
+  border-end-end-radius: 0.25rem;
+}
+.seg-dd__arrow:hover {
+  border-color: var(--loupe-accent);
+  color: var(--loupe-accent);
+}
+.seg-dd__menu {
+  position: absolute;
+  top: 100%;
+  left: -1px;
+  min-width: calc(100% + 2px);
+  width: max-content;
+  display: flex;
+  flex-direction: column;
+  margin-top: 1px;
+  border: 1px solid var(--loupe-accent);
+  background: var(--shell-void);
+  z-index: 400; /* clears panels(100)/dragging(200); below modals(1000) */
+}
+/* sort variant: the menu spans value + arrow (right edge tracks the arrow). */
+.seg-dd.sort .seg-dd__menu {
+  left: -1px;
+  right: -25px;
+  width: auto;
+  min-width: 0;
+}
+/* Table SORT/FILTER (lo-aowh): pin the value width so the control — and its
+   menu — keep a constant size across dimensions instead of shrinking for short
+   values like "ID". Scoped via the wide modifier so the compact sidebar
+   SegDropdowns are unaffected. */
+.seg-dd--wide .seg-dd__value {
+  min-width: 84px;
+}
+.seg-dd--wide.sort .seg-dd__menu {
+  min-width: 148px;
+}
+
+/* lo-xwj0 — inline sort row: one self-describing glyph per dimension
+   (▢ hidden col · ■ shown col · ▼ sort desc · ▲ sort asc). Replaces the
+   SORT/FILTER SegDropdowns. */
+.sort-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 3px;
+  min-width: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  /* 8px / 3px globally so the Table and the narrow List sidebar match (lo-xwj0). */
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  user-select: none;
+}
+.sort-row.justify-end {
+  justify-content: flex-end;
+}
+.sort-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.sort-opt__glyph,
+.sort-opt__name {
+  margin: 3px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  line-height: 1;
+  color: var(--shell-muted);
+  cursor: pointer;
+}
+.sort-opt__name {
+  display: inline-flex;
+  align-items: center;
+}
+/* The glyph is a fixed-size box; the shape inside is drawn in CSS so all four
+   states are the same height and vertically centered with the label (lo-xwj0). */
+.sort-opt__glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 9px;
+  height: 10px; /* match the 10px label so it centers on the cap-height */
+}
+.sort-opt__shape {
+  display: inline-block;
+  box-sizing: border-box;
+}
+/* □ column hidden */
+.sort-opt__glyph[data-state='hidden'] .sort-opt__shape {
+  width: 8px;
+  height: 8px;
+  border: 1px solid currentColor;
+}
+/* ■ column shown */
+.sort-opt__glyph[data-state='shown'] .sort-opt__shape {
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+}
+/* ▲ active sort, ascending — 8px tall to match the squares' height */
+.sort-opt__glyph[data-state='asc'] .sort-opt__shape {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 8px solid currentColor;
+}
+/* ▼ active sort, descending */
+.sort-opt__glyph[data-state='desc'] .sort-opt__shape {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 8px solid currentColor;
+}
+.sort-opt__name:hover,
+.sort-opt__glyph:hover {
+  color: var(--shell-fg);
+}
+.sort-opt.active .sort-opt__glyph,
+.sort-opt.active .sort-opt__name {
+  color: var(--loupe-accent);
+}
+.seg-dd__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--shell-fg);
+  cursor: pointer;
+}
+.seg-dd__item:hover {
+  background: var(--shell-wash);
+}
+.seg-dd__item.active {
+  background: var(--loupe-accent);
+  color: var(--shell-inv);
+}
+.seg-dd__item-label {
+  flex: 1;
+}
+.seg-dd__check {
+  flex: 0 0 13px;
+  width: 13px;
+  height: 13px;
+  border: 1px solid currentColor;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  line-height: 1;
+}
+
+/* Bead editor while its bead loads (lo-beb0): the fieldset is display:contents,
+   so dim each disabled control instead of the box. */
+.bead-editor-fields:disabled :is(input, select, textarea, button) {
+  opacity: 0.45;
+}
+
+/* List rows (lo-9p8k): in a narrow List the parent-epic hint took the room and left
+   the title ~8-18 characters. The title keeps at least 10rem (or 55% of the row);
+   the hint, already capped and truncated, gives way first. */
+.bead-row .bead-row-title {
+  min-width: min(10rem, 55%);
+}
