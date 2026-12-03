@@ -5,8 +5,8 @@ import { test, expect } from '../fixtures';
 
 /**
  * lo-aimc — SPJ, 2026-12-01: "Somewhere I would like a very large LOUPE ... It doesn't
- * need to take up all the space But it should be bold." He chose Sora 800 caps with the
- * mustard registration corner marks, at the top of the README, light and dark.
+ * need to take up all the space But it should be bold." Sora 800 caps at the top of the
+ * README, light and dark, floating: no registration marks (SPJ 2026-12-03, lo-3naj.12).
  *
  * The wordmark SVGs are outlined paths (no <text>, so GitHub needs no font), referenced
  * from a <picture> that switches on prefers-color-scheme; the <img> keeps alt "Loupe".
@@ -38,7 +38,7 @@ test.describe('README wordmark [lo-aimc]', () => {
       expect(svg).not.toMatch(/<text[\s>]/);
       expect(svg).toMatch(/<path[^>]+d="M/);
       expect(svg).toContain('<title id="t">Loupe</title>');
-      expect(svg).toContain('#c8a44a'); // mustard registration marks
+      expect(svg).not.toContain('#c8a44a'); // no mustard marks: the wordmark floats (lo-3naj.12)
     }
     expect(readFileSync(join(BRAND, SVGS[0]), 'utf8')).toContain('fill="#e8e2d9"');
     expect(readFileSync(join(BRAND, SVGS[1]), 'utf8')).toContain('fill="#090a0b"');

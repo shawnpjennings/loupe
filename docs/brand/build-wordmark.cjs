@@ -1,13 +1,13 @@
 // lo-aimc: builds docs/brand/loupe-wordmark-{dark,light}{,-plain}{,<tag>}.svg — "LOUPE" in Sora
 // (DESIGN.md's brand face) outlined to paths, so GitHub renders it without the font.
-// SPJ chose Sora 800 with the mustard registration marks (2026-12-01); the README uses
-// loupe-wordmark-dark.svg / loupe-wordmark-light.svg.
+// SPJ chose Sora 800 (2026-12-01). The README uses the -plain variants (no registration marks:
+// SPJ 2026-12-03, "the point was for it to float"), copied to loupe-wordmark-{dark,light}.svg.
 //
 // opentype.js is not a repo dependency; run from a scratch dir:
 //   mkdir /tmp/wm && cd /tmp/wm && npm i opentype.js@1.3.4
 //   NODE_PATH=/tmp/wm/node_modules node <repo>/docs/brand/build-wordmark.cjs \
 //     <repo>/node_modules/@fontsource/sora/files/sora-latin-800-normal.woff 800 /tmp/wm
-//   then copy the two marked files (no -plain) into docs/brand/.
+//   then copy loupe-wordmark-{dark,light}-plain.svg into docs/brand/ as loupe-wordmark-{dark,light}.svg.
 const opentype = require('opentype.js');
 const fs = require('fs');
 const [fontPath, weight, outDir, tag] = process.argv.slice(2);
@@ -42,7 +42,7 @@ for (const [name, ink] of Object.entries(variants)) {
   for (const withMarks of [true, false]) {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${Math.round(vw)}" height="${Math.round(vh)}" role="img" aria-labelledby="t">
   <title id="t">Loupe</title>
-  <!-- Sora ${weight} caps, outlined to paths (no font needed). Colors from DESIGN.md: ink ${ink}, registration marks mustard ${MUSTARD}. -->
+  <!-- Sora ${weight} caps, outlined to paths (no font needed). Colors from DESIGN.md: ink ${ink}${withMarks ? `, registration marks mustard ${MUSTARD}` : ''}. -->
   <path fill="${ink}" d="${d}"/>${withMarks ? `
   <path fill="none" stroke="${MUSTARD}" stroke-width="${SW}" stroke-linecap="square" d="${marks}"/>` : ''}
 </svg>
